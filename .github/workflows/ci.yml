@@ -45,7 +45,7 @@ jobs:
         run: docker build -f Containerfile -t sample-golang-hummingbird:scan .
 
       - name: Grype vulnerability scan
-        uses: anchore/scan-action@v6
+        uses: anchore/scan-action@v7
         with:
           image: sample-golang-hummingbird:scan
           fail-build: true
