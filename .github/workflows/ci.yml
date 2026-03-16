@@ -10,12 +10,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
-          go-version: "1.22"
+          go-version: "1.26"
 
       - name: Vet
         run: go vet ./...
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Build container image
         run: docker build -f Containerfile -t sample-golang-hummingbird:ci .
@@ -39,13 +39,13 @@ jobs:
     runs-on: ubuntu-latest
     needs: container
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Build container image
         run: docker build -f Containerfile -t sample-golang-hummingbird:scan .
 
       - name: Grype vulnerability scan
-        uses: anchore/scan-action@v6
+        uses: anchore/scan-action@v7
         with:
           image: sample-golang-hummingbird:scan
           fail-build: true
