@@ -1,0 +1,26 @@
+# Binary
+app
+sample-golang-hummingbird
+
+# Test binary
+*.test
+
+# Output of go coverage
+*.out
+
+# Dependency directories
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# PRD (local reference only)
+*-PRD.md
+
+# OS
+.DS_Store
+Thumbs.db
