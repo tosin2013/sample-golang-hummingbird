@@ -1,3 +1,3 @@
 module github.com/tosin2013/sample-golang-hummingbird
 
-go 1.26.0
+go 1.25.0
