@@ -4,6 +4,8 @@ ARG RUNTIME_IMAGE=quay.io/hummingbird-hatchling/core-runtime:2
 # Stage 1: Build static binary with UBI Go toolset
 FROM ${BUILDER_IMAGE} AS builder
 
+USER 0
+ENV GOTOOLCHAIN=auto
 WORKDIR /build
 COPY go.mod go.sum ./
 RUN go mod download
